@@ -17,7 +17,7 @@ import Instagram from "./admin/pages/Instagram";
 import Footer from "./admin/pages/Footer";
 import Navbar from "./admin/pages/Navbar";
 import AdminShop from "./admin/pages/Shop";
-import AboutPage from "./website/pages/Aboutpage ";
+import AboutPage from "./website/pages/AboutPage";
 import Collections from "./website/pages/Collections";
 
 import "./App.css";
