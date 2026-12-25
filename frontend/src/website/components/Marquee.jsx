@@ -7,7 +7,7 @@ const Marquee = () => {
   useEffect(() => {
     const fetchSpotlight = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/spotlight");
+        const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/spotlight");
         const data = await res.json();
 
         if (data.success) {

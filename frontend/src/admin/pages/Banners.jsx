@@ -36,7 +36,7 @@ const Banners = () => {
     try {
         setLoading(true);
 
-        const response = await fetch("http://localhost:5000/api/banners");
+        const response = await fetch("https://styleaura-backend-flqa.onrender.com/api/banners");
         const data = await response.json();
 
         if (!response.ok) {
@@ -54,7 +54,7 @@ const Banners = () => {
 
         for (const banner of missingBanners) {
             const saveResponse = await fetch(
-                "http://localhost:5000/api/banners/add",
+                "https://styleaura-backend-flqa.onrender.com/api/banners/add",
                 {
                     method: "POST",
                     headers: {
@@ -73,7 +73,7 @@ const Banners = () => {
         }
 
         const updatedResponse = await fetch(
-            "http://localhost:5000/api/banners"
+            "https://styleaura-backend-flqa.onrender.com/api/banners"
         );
 
         const updatedData = await updatedResponse.json();
@@ -101,8 +101,8 @@ const Banners = () => {
     const handleSaveBanner = async (bannerData, editingBannerId) => {
         try {
             const url = editingBannerId
-                ? `http://localhost:5000/api/banners/${editingBannerId}`
-                : "http://localhost:5000/api/banners/add";
+                ? `https://styleaura-backend-flqa.onrender.com/api/banners/${editingBannerId}`
+                : "https://styleaura-backend-flqa.onrender.com/api/banners/add";
 
             const response = await fetch(url, {
                 method: editingBannerId ? "PUT" : "POST",
@@ -130,7 +130,7 @@ const Banners = () => {
     const handleDeleteBanner = async (id) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/banners/${id}`,
+                `https://styleaura-backend-flqa.onrender.com/api/banners/${id}`,
                 {
                     method: "DELETE",
                     credentials: "include"

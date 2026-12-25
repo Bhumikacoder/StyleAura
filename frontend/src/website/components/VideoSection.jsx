@@ -8,7 +8,7 @@ const VideoSection = () => {
   useEffect(() => {
     const fetchVideo = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/video");
+        const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/video");
         const data = await res.json();
 
         if (data.success) {

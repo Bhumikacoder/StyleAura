@@ -6,7 +6,7 @@ const AboutStory = () => {
   useEffect(() => {
     const fetchStory = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/about-story");
+        const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/about-story");
         const data = await res.json();
 
         if (data.success) {

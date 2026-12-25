@@ -4,7 +4,7 @@ const InstagramOverview = () => {
   const [images, setImages] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/instagram")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/instagram")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setImages(data.instagram.images);
@@ -30,7 +30,7 @@ const InstagramOverview = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/instagram", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/instagram", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

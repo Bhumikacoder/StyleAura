@@ -9,7 +9,7 @@ const ShopOverview = () => {
     useEffect(() => {
         const fetchShop = async () => {
             try {
-                const response = await fetch("http://localhost:5000/api/shop");
+                const response = await fetch("https://styleaura-backend-flqa.onrender.com/api/shop");
                 const data = await response.json();
                 if (response.ok) setShop(data.shop);
             } catch (error) {
@@ -37,7 +37,7 @@ const ShopOverview = () => {
         try {
             const { _id, __v, createdAt, updatedAt, ...shopData } = shop;
 
-            const response = await fetch("http://localhost:5000/api/shop", {
+            const response = await fetch("https://styleaura-backend-flqa.onrender.com/api/shop", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

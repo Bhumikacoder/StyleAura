@@ -26,9 +26,9 @@ const Shop = () => {
         const fetchData = async () => {
             try {
                 const [productRes, categoryRes, shopRes] = await Promise.all([
-                    fetch("http://localhost:5000/api/products"),
-                    fetch("http://localhost:5000/api/categories"),
-                    fetch("http://localhost:5000/api/shop")
+                    fetch("https://styleaura-backend-flqa.onrender.com/api/products"),
+                    fetch("https://styleaura-backend-flqa.onrender.com/api/categories"),
+                    fetch("https://styleaura-backend-flqa.onrender.com/api/shop")
                 ]);
 
                 const productData = await productRes.json();

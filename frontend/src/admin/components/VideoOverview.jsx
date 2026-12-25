@@ -19,7 +19,7 @@ const VideoOverview = () => {
     useEffect(() => {
         const fetchVideo = async () => {
             try {
-                const res = await fetch("http://localhost:5000/api/video", {
+                const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/video", {
                     credentials: "include"
                 });
                 const data = await res.json();
@@ -39,7 +39,7 @@ const VideoOverview = () => {
         e.preventDefault();
 
         try {
-            const res = await fetch("http://localhost:5000/api/video", {
+            const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/video", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

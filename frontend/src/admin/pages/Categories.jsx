@@ -32,7 +32,7 @@ const fetchCategories = async () => {
     ];
 
     try {
-        let res = await fetch("http://localhost:5000/api/categories", {
+        let res = await fetch("https://styleaura-backend-flqa.onrender.com/api/categories", {
             credentials: "include"
         });
 
@@ -46,7 +46,7 @@ const fetchCategories = async () => {
             );
 
             if (!exists) {
-                await fetch("http://localhost:5000/api/categories/add", {
+                await fetch("https://styleaura-backend-flqa.onrender.com/api/categories/add", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -57,7 +57,7 @@ const fetchCategories = async () => {
             }
         }
 
-        res = await fetch("http://localhost:5000/api/categories", {
+        res = await fetch("https://styleaura-backend-flqa.onrender.com/api/categories", {
             credentials: "include"
         });
 
@@ -77,8 +77,8 @@ const fetchCategories = async () => {
   const saveCategory = async (category, editId) => {
     try {
       const url = editId
-        ? `http://localhost:5000/api/categories/${editId}`
-        : "http://localhost:5000/api/categories/add";
+        ? `https://styleaura-backend-flqa.onrender.com/api/categories/${editId}`
+        : "https://styleaura-backend-flqa.onrender.com/api/categories/add";
 
       const res = await fetch(url, {
         method: editId ? "PUT" : "POST",
@@ -111,7 +111,7 @@ const fetchCategories = async () => {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/categories/${id}`, {
+      const res = await fetch(`https://styleaura-backend-flqa.onrender.com/api/categories/${id}`, {
         method: "DELETE",
         credentials: "include"
       });

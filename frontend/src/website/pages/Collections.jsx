@@ -11,7 +11,7 @@ const Collections = () => {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await fetch("http://localhost:5000/api/categories");
+                const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/categories");
                 const data = await res.json();
 
                 if (data.success) {

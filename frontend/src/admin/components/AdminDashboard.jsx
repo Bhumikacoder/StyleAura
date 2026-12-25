@@ -13,7 +13,7 @@ const AdminDashboard = () => {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/products",
+                "https://styleaura-backend-flqa.onrender.com/api/products",
                 {
                     credentials: "include"
                 }

@@ -42,7 +42,7 @@ const BrandStory = () => {
   // Fetch Approved Testimonials
   const fetchTestimonials = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/testimonials");
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/testimonials");
       const data = await res.json();
 
       if (data.success) {
@@ -70,7 +70,7 @@ const BrandStory = () => {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/testimonials", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/testimonials", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

@@ -14,7 +14,7 @@ const Products = () => {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/products",
+                "https://styleaura-backend-flqa.onrender.com/api/products",
                 {
                     credentials: "include"
                 }
@@ -43,8 +43,8 @@ const Products = () => {
     // Add / Update Product
     const handleSaveProduct = async (productData, editingProductId) => {
         const url = editingProductId
-            ? `http://localhost:5000/api/products/${editingProductId}`
-            : "http://localhost:5000/api/products/add";
+            ? `https://styleaura-backend-flqa.onrender.com/api/products/${editingProductId}`
+            : "https://styleaura-backend-flqa.onrender.com/api/products/add";
 
         const response = await fetch(url, {
             method: editingProductId ? "PUT" : "POST",
@@ -74,7 +74,7 @@ const Products = () => {
     const handleDeleteProduct = async (id) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/products/${id}`,
+                `https://styleaura-backend-flqa.onrender.com/api/products/${id}`,
                 {
                     method: "DELETE",
                     credentials: "include"

@@ -5,7 +5,7 @@ const TestimonialOverview = () => {
 
   const fetchTestimonials = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/testimonials/admin", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/testimonials/admin", {
         credentials: "include"
       });
       const data = await res.json();
@@ -23,7 +23,7 @@ const TestimonialOverview = () => {
 
   const updateStatus = async (id, status) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/testimonials/${id}`, {
+      const res = await fetch(`https://styleaura-backend-flqa.onrender.com/api/testimonials/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -45,7 +45,7 @@ const TestimonialOverview = () => {
     if (!window.confirm("Are you sure you want to delete this testimonial?")) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/testimonials/${id}`, {
+      const res = await fetch(`https://styleaura-backend-flqa.onrender.com/api/testimonials/${id}`, {
         method: "DELETE",
         credentials: "include"
       });

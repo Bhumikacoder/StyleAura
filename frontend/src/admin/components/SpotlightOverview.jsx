@@ -6,7 +6,7 @@ const SpotlightOverview = () => {
   useEffect(() => {
     const fetchSpotlight = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/spotlight", {
+        const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/spotlight", {
           credentials: "include"
         });
         const data = await res.json();
@@ -45,7 +45,7 @@ const SpotlightOverview = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:5000/api/spotlight", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/spotlight", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

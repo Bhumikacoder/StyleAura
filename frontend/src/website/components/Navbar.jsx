@@ -19,7 +19,7 @@ const Navbar = () => {
   const lastScrollY = useRef(0);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/navbar")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/navbar")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setNavbar(data.navbar);

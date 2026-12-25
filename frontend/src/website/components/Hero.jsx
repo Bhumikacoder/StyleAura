@@ -35,7 +35,7 @@ const Hero = () => {
         const fetchBanners = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/banners"
+                    "https://styleaura-backend-flqa.onrender.com/api/banners"
                 );
 
                 const data = await response.json();

@@ -11,7 +11,7 @@ const Footer = () => {
   const [footer, setFooter] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/footer")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/footer")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setFooter(data.footer);

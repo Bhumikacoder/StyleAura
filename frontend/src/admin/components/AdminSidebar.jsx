@@ -16,7 +16,7 @@ import { FaHome,
 const AdminSidebar = () => {
 
   const handleLogout = async () => {
-    await fetch("http://localhost:5000/api/admin/logout", {
+    await fetch("https://styleaura-backend-flqa.onrender.com/api/admin/logout", {
         method: "POST",
         credentials: "include"
     });

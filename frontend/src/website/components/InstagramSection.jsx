@@ -6,7 +6,7 @@ const InstagramSection = () => {
   const [instagramImages, setInstagramImages] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/instagram")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/instagram")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {

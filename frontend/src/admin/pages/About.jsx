@@ -12,9 +12,9 @@ function About() {
     const fetchAboutData = async () => {
         try {
             const [aboutRes, heroRes, storyRes] = await Promise.all([
-                fetch("http://localhost:5000/api/about", { credentials: "include" }),
-                fetch("http://localhost:5000/api/about-hero", { credentials: "include" }),
-                fetch("http://localhost:5000/api/about-story", { credentials: "include" })
+                fetch("https://styleaura-backend-flqa.onrender.com/api/about", { credentials: "include" }),
+                fetch("https://styleaura-backend-flqa.onrender.com/api/about-hero", { credentials: "include" }),
+                fetch("https://styleaura-backend-flqa.onrender.com/api/about-story", { credentials: "include" })
             ]);
 
             const aboutData = await aboutRes.json();
@@ -62,13 +62,13 @@ function About() {
     };
 
     const saveAbout = (data) =>
-        saveData("http://localhost:5000/api/about", data, setAbout, "About Section Updated!");
+        saveData("https://styleaura-backend-flqa.onrender.com/api/about", data, setAbout, "About Section Updated!");
 
     const saveHero = (data) =>
-        saveData("http://localhost:5000/api/about-hero", data, setHero, "About Hero Updated!");
+        saveData("https://styleaura-backend-flqa.onrender.com/api/about-hero", data, setHero, "About Hero Updated!");
 
     const saveStory = (data) =>
-        saveData("http://localhost:5000/api/about-story", data, setStory, "About Story Updated!");
+        saveData("https://styleaura-backend-flqa.onrender.com/api/about-story", data, setStory, "About Story Updated!");
 
     return (
         <div className="admin-layout">

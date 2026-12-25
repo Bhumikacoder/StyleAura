@@ -4,7 +4,7 @@ const FooterOverview = () => {
   const [footer, setFooter] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/footer")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/footer")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setFooter(data.footer);
@@ -38,7 +38,7 @@ const FooterOverview = () => {
 
   const saveFooter = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/footer", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/footer", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

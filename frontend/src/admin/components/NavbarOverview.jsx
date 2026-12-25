@@ -6,7 +6,7 @@ const NavbarOverview = () => {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/navbar")
+    fetch("https://styleaura-backend-flqa.onrender.com/api/navbar")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -68,7 +68,7 @@ const NavbarOverview = () => {
     try {
       setSaving(true);
 
-      const res = await fetch("http://localhost:5000/api/navbar", {
+      const res = await fetch("https://styleaura-backend-flqa.onrender.com/api/navbar", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
