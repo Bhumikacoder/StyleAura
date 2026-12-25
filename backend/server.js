@@ -18,17 +18,22 @@ const testimonialRoutes = require("./routes/testimonialRoutes");
 const instagramRoutes = require("./routes/instagramRoutes");
 const footerRoutes = require("./routes/footerRoutes");
 const navbarRoutes = require("./routes/navbarRoutes");
-
-const shopRoutes = require("./routes/shopRoutes")
-
+const shopRoutes = require("./routes/shopRoutes");
 const aboutHeroRoutes = require("./routes/aboutHeroRoutes");
 const aboutStoryRoutes = require("./routes/aboutStoryRoutes");
 
 const app = express();
 
+const isProduction = process.env.NODE_ENV === "production";
+
+// Render proxy configuration
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
+
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true
 }));
 
@@ -41,8 +46,8 @@ app.use(
         saveUninitialized: false,
         cookie: {
             httpOnly: true,
-            sameSite: "lax",
-            secure: false
+            sameSite: isProduction ? "none" : "lax",
+            secure: isProduction
         }
     })
 );
@@ -62,9 +67,7 @@ app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/instagram", instagramRoutes);
 app.use("/api/footer", footerRoutes);
 app.use("/api/navbar", navbarRoutes);
-
-app.use("/api/shop", shopRoutes)
-
+app.use("/api/shop", shopRoutes);
 app.use("/api/about-hero", aboutHeroRoutes);
 app.use("/api/about-story", aboutStoryRoutes);
 
@@ -77,5 +80,5 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server is running on port ${PORT}`);
 });
