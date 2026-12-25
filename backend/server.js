@@ -32,8 +32,20 @@ if (isProduction) {
 }
 
 // Middleware
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://style-aura-27ov35s4e-mern21.vercel.app",
+    "https://style-aura-m8bhjjhpb-mern21.vercel.app"
+];
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
 
