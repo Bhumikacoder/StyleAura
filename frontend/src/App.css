@@ -2640,4 +2640,91 @@
   }
 }
 
+/* loader */
+
+
+/* STYLEAURA LOADER */
+
+.styleaura-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f3ed;
+}
+
+.loader-content {
+    text-align: center;
+    animation: loaderReveal 1.2s ease forwards;
+}
+
+.loader-content h1 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: 400;
+    color: #49352d;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    animation: logoReveal 1.2s ease;
+}
+
+.loader-content p {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #a88970;
+    margin-bottom: 30px;
+}
+
+.loader-line {
+    width: 180px;
+    height: 2px;
+    background: #eadccf;
+    margin: auto;
+    overflow: hidden;
+}
+
+.loader-line span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #a88970;
+    transform: translateX(-100%);
+    animation: loaderProgress 2s ease forwards;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        letter-spacing: 8px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 2px;
+    }
+}
+
+@keyframes loaderProgress {
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes loaderReveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .loader-content h1 {
+        font-size: 42px;
+    }
+}
 
